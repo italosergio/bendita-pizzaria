@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Bendita Pizzaria em Barreirinhas/MA — alegria e pizza são as especialidades da casa. Delivery todos os dias, das 18h30 às 23h." />
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/favicon.webp" type="image/webp" />
 <title>Bendita Pizzaria — Barreirinhas/MA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,7 +51,7 @@
   header.scrolled{background:rgba(22,11,6,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     box-shadow:0 1px 0 var(--line),0 14px 34px rgba(0,0,0,.45)}
   .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
-  .brand img{width:46px;height:46px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+  .brand img{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
   .brand .name{font-family:var(--serif);font-size:1.32rem;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.8)}
   .brand .name small{display:block;font-family:var(--sans);font-size:.64rem;font-weight:900;letter-spacing:.34em;color:var(--gold);margin-top:3px}
   nav.main{display:flex;gap:6px}
@@ -78,11 +78,10 @@
     background:linear-gradient(180deg,rgba(10,4,1,.62) 0%,rgba(10,4,1,.08) 34%,rgba(10,4,1,.42) 62%,rgba(22,11,6,.97) 100%),
                linear-gradient(90deg,rgba(10,4,1,.72) 0%,rgba(10,4,1,0) 58%)}
   .hero-inner{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:150px 22px 56px}
-  .award{display:inline-flex;align-items:center;gap:9px;background:rgba(22,11,6,.82);border:1.5px solid var(--gold);
-    padding:9px 16px 9px 12px;font-weight:800;font-size:.86rem;color:var(--cream);
-    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-  .award svg{width:19px;height:19px;color:var(--gold);flex:none}
-  .award em{font-style:normal;color:var(--gold)}
+  .award{display:flex;align-items:center;gap:7px;font-weight:500;font-size:.9rem;line-height:1.45;
+    color:rgba(255,243,223,.9);text-shadow:0 1px 8px rgba(0,0,0,.72)}
+  .award svg{width:14px;height:14px;color:rgba(255,197,61,.82);flex:none}
+  .award em{font-style:italic;color:inherit}
   h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,11vw,7.6rem);line-height:.94;margin:20px 0 6px;
     text-shadow:0 6px 34px rgba(0,0,0,.85)}
   h1 .bendita{display:block;color:#fff}
@@ -208,7 +207,7 @@
 
   footer{border-top:1px solid var(--line);padding:54px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .foot{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
-  .foot .brand img{width:58px;height:58px}
+  .foot .brand img{width:112px;height:112px}
   .foot p{color:var(--muted);max-width:420px;font-size:.95rem}
   .foot .links{display:flex;gap:8px;flex-wrap:wrap}
   .foot .links a{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:800}
@@ -268,6 +267,8 @@
     .hours .ph{min-height:220px;order:-1}
     .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
     section{padding:64px 0}
+    .brand img{width:58px;height:58px}
+    .foot .brand img{width:96px;height:96px}
     .hero-inner{padding-top:128px}
     .lb-thumbs button{width:44px;height:34px;min-height:34px}
   }
@@ -278,8 +279,7 @@
 <header id="header">
   <div class="bar">
     <a class="brand" href="#topo" aria-label="Bendita Pizzaria — início">
-      <img src="assets/logo.svg" alt="" width="46" height="46" />
-      <span class="name">Bendita<small>PIZZARIA · BARREIRINHAS</small></span>
+      <img src="assets/logo-bendita.webp" alt="Logo original da Bendita Pizzaria" width="68" height="68" />
     </a>
     <nav class="main" aria-label="Navegação principal">
       <a href="#sabores">Sabores</a>
@@ -474,9 +474,8 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="brand" href="#topo">
-        <img src="assets/logo.svg" alt="" width="58" height="58" />
-        <span class="name">Bendita<small>PIZZARIA · BARREIRINHAS</small></span>
+      <a class="brand" href="#topo" aria-label="Bendita Pizzaria — início">
+        <img src="assets/logo-bendita.webp" alt="Logo original da Bendita Pizzaria" width="112" height="112" loading="lazy" />
       </a>
       <p>Alegria e pizza são as especialidades da casa — todos os dias, das 18h30 às 23h, na Rua Joaquim Diniz, em Barreirinhas/MA.</p>
       <nav class="links" aria-label="Rodapé">
