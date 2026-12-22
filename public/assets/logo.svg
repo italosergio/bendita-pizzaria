@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- auréola -->
+  <ellipse cx="120" cy="34" rx="52" ry="13" fill="none" stroke="#ffc53d" stroke-width="9"/>
+  <ellipse cx="120" cy="34" rx="52" ry="13" fill="none" stroke="#ffe29a" stroke-width="3"/>
+  <!-- fatia -->
+  <path d="M38 78 Q120 52 202 78 L128 214 Q120 228 112 214 Z" fill="#f6a83c"/>
+  <path d="M38 78 Q120 52 202 78 L196 96 Q120 72 44 96 Z" fill="#d96f1e"/>
+  <path d="M52 92 Q120 70 188 92 L124 204 Q120 212 116 204 Z" fill="#ffcf5c"/>
+  <!-- queijo escorrendo -->
+  <path d="M74 104 q4 26 12 26 q9 0 8-22 Z" fill="#ffe08a"/>
+  <path d="M150 100 q3 20 10 20 q8 0 7-18 Z" fill="#ffe08a"/>
+  <!-- calabresa -->
+  <g fill="#b3271e" stroke="#7e150f" stroke-width="3">
+    <circle cx="92" cy="112" r="15"/>
+    <circle cx="150" cy="110" r="15"/>
+    <circle cx="120" cy="150" r="14"/>
+    <circle cx="112" cy="186" r="10"/>
+  </g>
+  <g fill="#e0584a">
+    <circle cx="87" cy="107" r="3.5"/><circle cx="98" cy="118" r="3"/>
+    <circle cx="145" cy="105" r="3.5"/><circle cx="156" cy="116" r="3"/>
+    <circle cx="115" cy="145" r="3.5"/><circle cx="126" cy="156" r="3"/>
+  </g>
+  <!-- orégano -->
+  <g fill="#3f7d2c">
+    <ellipse cx="70" cy="96" rx="5" ry="2.6" transform="rotate(-24 70 96)"/>
+    <ellipse cx="172" cy="94" rx="5" ry="2.6" transform="rotate(20 172 94)"/>
+    <ellipse cx="132" cy="128" rx="5" ry="2.6" transform="rotate(-14 132 128)"/>
+    <ellipse cx="100" cy="168" rx="4.4" ry="2.3" transform="rotate(26 100 168)"/>
+    <ellipse cx="142" cy="172" rx="4.4" ry="2.3" transform="rotate(-30 142 172)"/>
+  </g>
+</svg>
