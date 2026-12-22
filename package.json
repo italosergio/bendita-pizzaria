@@ -1,0 +1,15 @@
+{
+  "name": "bendita-pizzaria-v1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site da Bendita Pizzaria — Barreirinhas/MA (Versão 1 original). Alegria e pizza são as especialidades da casa, com delivery todos os dias das 18h30 às 23h.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Bendita Pizzaria em Barreirinhas/MA — alegria e pizza são as especialidades da casa. Delivery todos os dias, das 18h30 às 23h." />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<title>Bendita Pizzaria — Barreirinhas/MA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#160b06; --bg2:#201006; --panel:#2a160a; --panel2:#351c0d;
+    --cream:#fff3df; --cream2:#f3ddba; --muted:#d8b98f;
+    --red:#d92b1c; --red2:#ff4a2d; --orange:#f5821f; --gold:#ffc53d;
+    --green:#25d366; --line:rgba(255,197,61,.22);
+    --serif:"DM Serif Display",Georgia,serif;
+    --sans:"DM Sans",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.55;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  ::selection{background:var(--gold);color:#2a1200}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- botões: quadrados, corte diagonal, sombra dura ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-weight:900;font-size:1rem;letter-spacing:.01em;padding:16px 30px;min-height:54px;
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+    transition:transform .16s ease,filter .16s ease;text-align:center}
+  .btn-wrap{display:inline-block;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.55));transition:filter .16s ease}
+  .btn-wrap:hover{filter:drop-shadow(9px 9px 0 rgba(0,0,0,.55))}
+  .btn-wrap:hover .btn{transform:translate(-3px,-3px)}
+  .btn-wrap:active{filter:drop-shadow(2px 2px 0 rgba(0,0,0,.55))}
+  .btn-wrap:active .btn{transform:translate(3px,3px)}
+  .btn-red{background:linear-gradient(135deg,var(--red2),var(--red) 60%,#a81608);color:#fff}
+  .btn-gold{background:linear-gradient(135deg,#ffd76a,var(--gold) 55%,var(--orange));color:#331500}
+  .btn-ghost{background:rgba(22,11,6,.72);color:var(--cream);box-shadow:inset 0 0 0 2px var(--gold)}
+  .btn-sm{padding:11px 20px;min-height:44px;font-size:.92rem}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  /* ---------- header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s ease,box-shadow .3s ease}
+  header .bar{display:flex;align-items:center;gap:18px;max-width:1180px;margin:0 auto;padding:14px 22px}
+  header.scrolled{background:rgba(22,11,6,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 var(--line),0 14px 34px rgba(0,0,0,.45)}
+  .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+  .brand img{width:46px;height:46px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+  .brand .name{font-family:var(--serif);font-size:1.32rem;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .brand .name small{display:block;font-family:var(--sans);font-size:.64rem;font-weight:900;letter-spacing:.34em;color:var(--gold);margin-top:3px}
+  nav.main{display:flex;gap:6px}
+  nav.main a{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:.95rem;
+    text-shadow:0 1px 8px rgba(0,0,0,.9);border-bottom:3px solid transparent;transition:border-color .2s,color .2s}
+  nav.main a:hover{color:var(--gold);border-bottom-color:var(--red2)}
+  .burger{display:none;background:rgba(22,11,6,.7);border:2px solid var(--gold);width:46px;height:46px;
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+    flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .burger span{display:block;width:20px;height:3px;background:var(--cream);transition:transform .25s,opacity .25s}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .mobile-menu{display:none;flex-direction:column;gap:4px;padding:10px 22px 20px;background:rgba(22,11,6,.96);
+    backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:14px 6px;min-height:48px;font-weight:800;font-size:1.05rem;border-bottom:1px solid rgba(255,197,61,.14)}
+  .mobile-menu a:last-child{border-bottom:none;color:var(--gold)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,4,1,.62) 0%,rgba(10,4,1,.08) 34%,rgba(10,4,1,.42) 62%,rgba(22,11,6,.97) 100%),
+               linear-gradient(90deg,rgba(10,4,1,.72) 0%,rgba(10,4,1,0) 58%)}
+  .hero-inner{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:150px 22px 56px}
+  .award{display:inline-flex;align-items:center;gap:9px;background:rgba(22,11,6,.82);border:1.5px solid var(--gold);
+    padding:9px 16px 9px 12px;font-weight:800;font-size:.86rem;color:var(--cream);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+  .award svg{width:19px;height:19px;color:var(--gold);flex:none}
+  .award em{font-style:normal;color:var(--gold)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,11vw,7.6rem);line-height:.94;margin:20px 0 6px;
+    text-shadow:0 6px 34px rgba(0,0,0,.85)}
+  h1 .bendita{display:block;color:#fff}
+  h1 .pizzaria{display:block;font-style:italic;background:linear-gradient(92deg,#ffd76a,var(--orange) 55%,var(--red2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 16px rgba(0,0,0,.75))}
+  .slogan{font-size:clamp(1.12rem,2.6vw,1.5rem);font-weight:700;color:var(--cream);max-width:560px;
+    text-shadow:0 2px 14px rgba(0,0,0,.95)}
+  .slogan strong{color:var(--gold)}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(22,11,6,.85);border:1px solid var(--line);
+    padding:10px 16px;font-weight:800;font-size:.92rem;
+    clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+  .chip svg{width:17px;height:17px;color:var(--gold);flex:none}
+  .chip .dot{width:9px;height:9px;border-radius:50%;background:#9a8a76;flex:none}
+  .chip .dot.on{background:var(--green);box-shadow:0 0 0 4px rgba(37,211,102,.25)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+
+  /* ---------- faixa ---------- */
+  .strip{background:linear-gradient(90deg,#a81608,var(--red) 45%,var(--orange));overflow:hidden;padding:13px 0;
+    border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+  .strip-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+  .strip span{font-family:var(--serif);font-style:italic;font-size:1.22rem;color:#fff;padding:0 26px;white-space:nowrap}
+  .strip b{color:var(--gold);font-family:var(--sans);font-style:normal}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.strip-track{animation:none}html{scroll-behavior:auto}}
+
+  /* ---------- seções ---------- */
+  section{padding:88px 0}
+  .kicker{font-weight:900;letter-spacing:.3em;font-size:.74rem;color:var(--orange);text-transform:uppercase}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5.6vw,3.6rem);line-height:1.05;margin:12px 0 14px}
+  h2 em{font-style:italic;color:var(--gold)}
+  .lead{color:var(--cream2);max-width:640px;font-size:1.06rem}
+  .sec-head{margin-bottom:44px}
+
+  /* sabores */
+  #sabores{background:radial-gradient(900px 480px at 85% -5%,rgba(245,130,31,.16),transparent 60%),var(--bg)}
+  .flavors{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .flavor{background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;
+    clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);
+    transition:transform .25s ease}
+  .flavor:hover{transform:translateY(-5px)}
+  .flavor .ph{position:relative;aspect-ratio:16/10;overflow:hidden}
+  .flavor .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .flavor:hover .ph img{transform:scale(1.06)}
+  .flavor .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(22,11,6,.55))}
+  .tag{position:absolute;z-index:2;top:16px;left:16px;background:var(--gold);color:#331500;font-weight:900;
+    font-size:.78rem;letter-spacing:.04em;padding:8px 14px;
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .tag.red{background:var(--red);color:#fff}
+  .flavor .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .flavor h3{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.05}
+  .flavor p{color:var(--muted);flex:1}
+  .flavor p strong{color:var(--cream2)}
+  .menu-note{margin-top:34px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+    background:var(--panel2);border:1px dashed rgba(255,197,61,.45);padding:24px 28px;
+    clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+  .menu-note p{font-size:1.05rem;max-width:620px}
+  .menu-note p strong{color:var(--gold)}
+
+  /* como pedir */
+  #pedir{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .step{background:var(--panel);border:1px solid var(--line);padding:32px 28px;position:relative;
+    clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+  .step .num{font-family:var(--serif);font-style:italic;font-size:3.4rem;line-height:1;color:transparent;
+    -webkit-text-stroke:2px var(--orange)}
+  .step h3{font-size:1.28rem;font-weight:900;margin:14px 0 8px}
+  .step p{color:var(--muted)}
+  .step p strong{color:var(--cream)}
+  .hours{margin-top:26px;display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden;border:1px solid var(--line);
+    clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+  .hours .txt{background:linear-gradient(135deg,#3a1a08,#241005);padding:40px}
+  .hours h3{font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.1;margin-bottom:12px}
+  .hours h3 em{font-style:italic;color:var(--gold)}
+  .hours p{color:var(--cream2);max-width:480px;margin-bottom:24px}
+  .hours .ph{min-height:280px}
+  .hours .ph img{width:100%;height:100%;object-fit:cover}
+
+  /* galeria mosaico fechado */
+  #galeria{padding-bottom:0}
+  .mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:3px;background:#0d0502}
+  .mosaic button{position:relative;padding:0;border:none;background:none;overflow:hidden;min-height:0}
+  .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease,filter .55s ease}
+  .mosaic button:hover img{transform:scale(1.07);filter:brightness(1.1)}
+  .mosaic button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-index:2}
+  .mosaic .w2{grid-column:span 2}.mosaic .h2{grid-row:span 2}
+  .mosaic .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;text-align:left;color:#fff;
+    font-weight:800;font-size:.92rem;background:linear-gradient(180deg,transparent,rgba(10,4,1,.82));
+    opacity:0;transition:opacity .3s;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+  .mosaic button:hover .cap,.mosaic button:focus-visible .cap{opacity:1}
+
+  /* irmã */
+  .sister{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid rgba(190,120,255,.35);
+    background:linear-gradient(135deg,#2b1038,#1c0a26);
+    clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)}
+  .sister .ph{min-height:320px}
+  .sister .ph img{width:100%;height:100%;object-fit:cover}
+  .sister .txt{padding:46px 44px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .sister .kicker{color:#d9a7ff}
+  .sister h2{margin:0;font-size:clamp(2rem,4.6vw,3rem)}
+  .sister p{color:#e9d8f7;max-width:460px}
+  .btn-purple{background:linear-gradient(135deg,#b45cff,#7b2bd6);color:#fff}
+
+  /* visite */
+  #visite{background:radial-gradient(820px 460px at 8% 0%,rgba(217,43,28,.16),transparent 60%),var(--bg2);
+    border-top:1px solid var(--line)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .info-card{background:var(--panel);border:1px solid var(--line);padding:34px 32px;
+    clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+  .info-row{display:flex;gap:16px;padding:17px 0;border-bottom:1px solid rgba(255,197,61,.14);align-items:flex-start}
+  .info-row:first-child{padding-top:2px}
+  .info-row:last-child{border-bottom:none;padding-bottom:2px}
+  .info-row svg{width:24px;height:24px;color:var(--gold);flex:none;margin-top:3px}
+  .info-row small{display:block;font-weight:900;letter-spacing:.22em;font-size:.68rem;color:var(--orange);text-transform:uppercase;margin-bottom:3px}
+  .info-row .val{font-size:1.13rem;font-weight:800;line-height:1.35}
+  .info-row .val a{border-bottom:2px solid rgba(255,197,61,.4)}
+  .info-row .val a:hover{color:var(--gold)}
+  .visit-ph{overflow:hidden;min-height:340px;
+    clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+  .visit-ph img{width:100%;height:100%;object-fit:cover}
+  .visit-ctas{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px}
+
+  footer{border-top:1px solid var(--line);padding:54px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+  .foot .brand img{width:58px;height:58px}
+  .foot p{color:var(--muted);max-width:420px;font-size:.95rem}
+  .foot .links{display:flex;gap:8px;flex-wrap:wrap}
+  .foot .links a{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:800}
+  .foot .links a:hover{color:var(--gold)}
+  .preview-note{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,197,61,.12);
+    color:#a98a63;font-size:.84rem;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+
+  /* whatsapp flutuante */
+  .wa-float{position:fixed;right:20px;z-index:70;width:62px;height:62px;border-radius:50%;
+    bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--green);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 0 rgba(37,211,102,.5);animation:pulse 2.6s infinite;
+    transition:transform .18s ease}
+  .wa-float:hover{transform:scale(1.09)}
+  .wa-float svg{width:32px;height:32px;color:#fff}
+  @keyframes pulse{0%{box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 0 rgba(37,211,102,.45)}
+    70%{box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 17px rgba(37,211,102,0)}
+    100%{box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 0 rgba(37,211,102,0)}}
+  @media (prefers-reduced-motion:reduce){.wa-float{animation:none}}
+
+  /* ---------- lightbox minimalista ---------- */
+  .lightbox{position:fixed;inset:0;z-index:100;background:#080301;display:none;flex-direction:column;
+    opacity:0;transition:opacity .28s ease}
+  .lightbox.open{display:flex;opacity:1}
+  .lb-stage{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
+  .lb-stage img{max-width:94vw;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;
+    transition:transform .3s ease;will-change:transform}
+  .lb-stage img.zoomed{cursor:grab}
+  .lb-btn{position:absolute;z-index:5;width:48px;height:48px;border:none;background:rgba(255,243,223,.1);color:var(--cream);
+    font-size:1.5rem;display:flex;align-items:center;justify-content:center;border-radius:50%;
+    backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+  .lb-btn:hover{background:rgba(255,197,61,.32);transform:scale(1.07)}
+  .lb-close{top:16px;right:16px}
+  .lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:14px;top:50%;transform:translateY(-50%)}
+  .lb-prev:hover{transform:translateY(-50%) scale(1.07)}
+  .lb-next:hover{transform:translateY(-50%) scale(1.07)}
+  .lb-zoom{position:absolute;z-index:5;top:16px;left:16px;display:flex;gap:8px}
+  .lb-zoom .lb-btn{position:static}
+  .lb-bar{padding:12px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .lb-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;max-width:980px;margin:0 auto 10px}
+  .lb-cap{font-weight:700;font-size:.95rem;color:var(--cream2)}
+  .lb-count{color:var(--muted);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .lb-thumbs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:980px;margin:0 auto}
+  .lb-thumbs button{width:56px;height:42px;padding:0;border:2px solid transparent;background:none;overflow:hidden;
+    opacity:.45;transition:opacity .2s,border-color .2s;min-height:42px}
+  .lb-thumbs button img{width:100%;height:100%;object-fit:cover}
+  .lb-thumbs button.active{opacity:1;border-color:var(--gold)}
+  .lb-thumbs button:hover{opacity:.85}
+
+  @media (max-width:900px){
+    nav.main{display:none}
+    .burger{display:flex}
+    header .btn-wrap{display:none}
+    .flavors,.steps,.visit-grid,.sister,.hours{grid-template-columns:1fr}
+    .sister .ph{min-height:240px}
+    .hours .ph{min-height:220px;order:-1}
+    .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    section{padding:64px 0}
+    .hero-inner{padding-top:128px}
+    .lb-thumbs button{width:44px;height:34px;min-height:34px}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="bar">
+    <a class="brand" href="#topo" aria-label="Bendita Pizzaria — início">
+      <img src="assets/logo.svg" alt="" width="46" height="46" />
+      <span class="name">Bendita<small>PIZZARIA · BARREIRINHAS</small></span>
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#sabores">Sabores</a>
+      <a href="#pedir">Como pedir</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <span class="btn-wrap"><a class="btn btn-red btn-sm" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir agora</a></span>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <a href="#sabores">Sabores da casa</a>
+    <a href="#pedir">Como pedir</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#visite">Visite a Bendita</a>
+    <a href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir no WhatsApp →</a>
+  </nav>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-bg" src="assets/hero.webp" alt="Pizza quentinha com queijo derretido esticando ao levantar a fatia" fetchpriority="high" />
+    <div class="hero-inner">
+      <p class="award">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <span>Eleita pelo público como <em>a melhor pizzaria da cidade</em> · @barreirinhasmainovare</span>
+      </p>
+      <h1><span class="bendita">Bendita</span><span class="pizzaria">Pizzaria</span></h1>
+      <p class="slogan">“<strong>Alegria e pizza</strong> são as especialidades da casa!”</p>
+      <div class="hero-chips">
+        <span class="chip"><span class="dot" id="openDot"></span><span id="openText">Todos os dias · 18h30 às 23h</span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h4M9 10h4l2 7"/></svg>Faz delivery</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Rua Joaquim Diniz · Barreirinhas/MA</span>
+      </div>
+      <div class="hero-ctas">
+        <span class="btn-wrap"><a class="btn btn-red" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+          Pedir no WhatsApp</a></span>
+        <span class="btn-wrap"><a class="btn btn-ghost" href="#sabores">Ver os sabores ↓</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track" id="stripTrack">
+      <span>Alegria e pizza <b>✦</b></span><span>todos os dias, das 18h30 às 23h <b>✦</b></span>
+      <span>delivery toda noite <b>✦</b></span><span>a melhor pizzaria da cidade <b>✦</b></span>
+    </div>
+  </div>
+
+  <!-- SABORES -->
+  <section id="sabores">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Direto do forno</p>
+        <h2>Sabores que são <em>uma bênção</em></h2>
+        <p class="lead">Os queridinhos que a casa apresenta no Instagram — do lançamento Siciliana à Nutella que a criançada não larga.</p>
+      </div>
+      <div class="flavors">
+        <article class="flavor">
+          <div class="ph"><span class="tag red">Lançamento</span>
+            <img src="assets/siciliana.webp" alt="Pizza Siciliana com calabresa, bacon e cebola" loading="lazy" /></div>
+          <div class="body">
+            <h3>Pizza Siciliana</h3>
+            <p>A novidade da casa: <strong>mussarela, calabresa, bacon, cebola, molho tarê, azeitona e orégano</strong>. Combinação forte, do jeitinho que a noite pede.</p>
+            <span class="btn-wrap"><a class="btn btn-gold btn-sm" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir a Siciliana</a></span>
+          </div>
+        </article>
+        <article class="flavor">
+          <div class="ph"><span class="tag">A famosa</span>
+            <img src="assets/portuguesa.webp" alt="Pizza Portuguesa com ovo, presunto, cebola e azeitonas" loading="lazy" /></div>
+          <div class="body">
+            <h3>Portuguesa</h3>
+            <p><strong>A famosa portuguesa</strong> da Bendita — aquela que todo mundo conhece pelo nome e pede sem pensar duas vezes.</p>
+            <span class="btn-wrap"><a class="btn btn-gold btn-sm" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir a Portuguesa</a></span>
+          </div>
+        </article>
+        <article class="flavor">
+          <div class="ph"><span class="tag">À moda da casa</span>
+            <img src="assets/carne-seca.webp" alt="Pizza de carne seca com cebola roxa" loading="lazy" /></div>
+          <div class="body">
+            <h3>Carne Seca</h3>
+            <p>Carne seca <strong>à moda da casa</strong>: sabor nordestino de verdade, feito para acompanhar a noite em Barreirinhas.</p>
+            <span class="btn-wrap"><a class="btn btn-gold btn-sm" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir a de Carne Seca</a></span>
+          </div>
+        </article>
+        <article class="flavor">
+          <div class="ph"><span class="tag">Doce</span>
+            <img src="assets/nutella.webp" alt="Pizza doce de Nutella com morangos" loading="lazy" /></div>
+          <div class="body">
+            <h3>Nutella</h3>
+            <p><strong>A mais pedida pela criançada</strong> — e pelos adultos que fingem que é só para as crianças. O fechamento perfeito da noite.</p>
+            <span class="btn-wrap"><a class="btn btn-gold btn-sm" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir a de Nutella</a></span>
+          </div>
+        </article>
+      </div>
+      <div class="menu-note">
+        <p>Quer o <strong>cardápio completo com valores</strong>? Chama no WhatsApp que a casa te manda tudo — e já aproveita para fazer o pedido.</p>
+        <span class="btn-wrap"><a class="btn btn-red" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir o cardápio</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO PEDIR -->
+  <section id="pedir">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Sem complicação</p>
+        <h2>Pedir é <em>fácil assim</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Chama no WhatsApp</h3>
+          <p>Um toque no botão verde e você já está falando com a casa. Sem cadastro, sem aplicativo.</p></div>
+        <div class="step"><div class="num">2</div><h3>Escolhe o sabor</h3>
+          <p>Siciliana, Portuguesa, Carne Seca, Nutella… ou pede o <strong>cardápio completo</strong> e escolhe com calma.</p></div>
+        <div class="step"><div class="num">3</div><h3>Recebe em casa</h3>
+          <p>A Bendita faz <strong>delivery</strong> — a pizza sai quentinha do forno direto para a sua mesa.</p></div>
+      </div>
+      <div class="hours">
+        <div class="txt">
+          <h3>Toda noite tem <em>Bendita</em></h3>
+          <p>Funcionamos <strong>todos os dias, das 18h30 às 23h</strong> — inclusive no fim de semana, quando a fome aperta depois do passeio pelas lagoas.</p>
+          <span class="btn-wrap"><a class="btn btn-gold" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Fazer meu pedido</a></span>
+        </div>
+        <div class="ph"><img src="assets/forno.webp" alt="Pizza assando no forno a lenha, com o fogo ao fundo" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="wrap sec-head">
+      <p class="kicker">Deu água na boca?</p>
+      <h2>Da massa <em>ao forno</em></h2>
+      <p class="lead">Toque numa foto para ampliar — dá para dar zoom e trocar de imagem sem sair da galeria.</p>
+    </div>
+    <div class="mosaic" id="mosaic"></div>
+  </section>
+
+  <!-- IRMÃ -->
+  <section id="irma">
+    <div class="wrap">
+      <div class="sister">
+        <div class="ph"><img src="assets/acai.webp" alt="Tigela de açaí com morango, mirtilos e granola" loading="lazy" /></div>
+        <div class="txt">
+          <p class="kicker">Da mesma família</p>
+          <h2>Bendita Sorveteria <em>&amp; Açaiteria</em></h2>
+          <p>Depois da pizza, a sobremesa tem endereço: o novo espaço do grupo, com sorvete e açaí para fechar a noite do jeito certo.</p>
+          <span class="btn-wrap"><a class="btn btn-purple" href="https://www.instagram.com/bendita_sorveteria_acaiteria" target="_blank" rel="noopener">Conhecer no Instagram</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITE -->
+  <section id="visite">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Vem pra Bendita</p>
+        <h2>Onde a alegria <em>mora</em></h2>
+      </div>
+      <div class="visit-grid">
+        <div class="info-card">
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <div><small>Endereço</small><p class="val">Rua Joaquim Diniz<br />Barreirinhas/MA</p></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <div><small>Horário</small><p class="val">Todos os dias · 18h30 às 23h</p></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            <div><small>Telefone</small><p class="val"><a href="tel:+5598989298656">(98) 98929-8656</a></p></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <div><small>Instagram</small><p class="val"><a href="https://www.instagram.com/benditapizzaria03" target="_blank" rel="noopener">@benditapizzaria03</a></p></div>
+          </div>
+        </div>
+        <div class="visit-ph"><img src="assets/fatia.webp" alt="Fatia de pizza sendo levantada com o queijo esticando" loading="lazy" /></div>
+      </div>
+      <div class="visit-ctas">
+        <span class="btn-wrap"><a class="btn btn-red" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></span>
+        <span class="btn-wrap"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Bendita+Pizzaria+Rua+Joaquim+Diniz+Barreirinhas+MA" target="_blank" rel="noopener">Como chegar ↗</a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#topo">
+        <img src="assets/logo.svg" alt="" width="58" height="58" />
+        <span class="name">Bendita<small>PIZZARIA · BARREIRINHAS</small></span>
+      </a>
+      <p>Alegria e pizza são as especialidades da casa — todos os dias, das 18h30 às 23h, na Rua Joaquim Diniz, em Barreirinhas/MA.</p>
+      <nav class="links" aria-label="Rodapé">
+        <a href="#sabores">Sabores</a>
+        <a href="#galeria">Galeria</a>
+        <a href="https://www.instagram.com/benditapizzaria03" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+    <div class="preview-note">
+      <span>Site-prévia criado para apresentação à Bendita Pizzaria.</span>
+      <span>Barreirinhas · Lençóis Maranhenses</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" src="assets/hero.webp" alt="" draggable="false" />
+    <div class="lb-zoom">
+      <button class="lb-btn" id="lbZoomOut" aria-label="Diminuir zoom">−</button>
+      <button class="lb-btn" id="lbZoomIn" aria-label="Aumentar zoom">+</button>
+    </div>
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar galeria">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+  </div>
+  <div class="lb-bar">
+    <div class="lb-meta"><span class="lb-cap" id="lbCap"></span><span class="lb-count" id="lbCount"></span></div>
+    <div class="lb-thumbs" id="lbThumbs"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* header fosco ao rolar */
+  var header=document.getElementById('header');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>40);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* menu mobile */
+  var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+  });
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    menu.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');
+  });});
+
+  /* faixa infinita: duplica o conteúdo */
+  var track=document.getElementById('stripTrack');
+  track.innerHTML+=track.innerHTML;
+
+  /* aberto agora? todos os dias 18h30–23h */
+  var dot=document.getElementById('openDot'),txt=document.getElementById('openText');
+  function openState(){
+    var n=new Date(),mins=n.getHours()*60+n.getMinutes();
+    if(mins>=18*60+30&&mins<23*60){dot.classList.add('on');txt.textContent='Aberto agora · até às 23h';}
+    else{dot.classList.remove('on');txt.textContent='Todos os dias · 18h30 às 23h';}
+  }
+  openState();setInterval(openState,60000);
+
+  /* galeria */
+  var photos=[
+    {src:'assets/hero.webp',cap:'Queijo esticando, do jeitinho que a gente gosta',cls:'w2 h2'},
+    {src:'assets/siciliana.webp',cap:'Pizza Siciliana — o lançamento da casa',cls:''},
+    {src:'assets/forno2.webp',cap:'Fogo aceso, forno trabalhando',cls:''},
+    {src:'assets/portuguesa.webp',cap:'A famosa Portuguesa',cls:'h2'},
+    {src:'assets/massa.webp',cap:'Massa trabalhada à mão',cls:'w2'},
+    {src:'assets/nutella.webp',cap:'Nutella, a mais pedida pela criançada',cls:'h2'},
+    {src:'assets/carne-seca.webp',cap:'Carne Seca à moda da casa',cls:''},
+    {src:'assets/queijo.webp',cap:'Saindo do forno, fumegando',cls:''},
+    {src:'assets/hero1.webp',cap:'No ponto, direto do forno',cls:'w2'},
+    {src:'assets/hero2.webp',cap:'Fatia levantada, queijo derretido',cls:''},
+    {src:'assets/fatia.webp',cap:'A primeira fatia é sempre a melhor',cls:''},
+    {src:'assets/forno.webp',cap:'Assando na pedra, com fogo de verdade',cls:'w2'}
+  ];
+  var mosaic=document.getElementById('mosaic');
+  photos.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.type='button';b.className=p.cls;b.setAttribute('aria-label','Ampliar foto: '+p.cap);
+    b.innerHTML='<img src="'+p.src+'" alt="'+p.cap+'" loading="lazy"><span class="cap">'+p.cap+'</span>';
+    b.addEventListener('click',function(){openLb(i);});
+    mosaic.appendChild(b);
+  });
+
+  /* lightbox minimalista com zoom + miniaturas */
+  var lb=document.getElementById('lightbox'),stage=document.getElementById('lbStage'),
+      img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),
+      count=document.getElementById('lbCount'),thumbs=document.getElementById('lbThumbs');
+  var idx=0,scale=1,tx=0,ty=0,lastFocus=null;
+  photos.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label','Ver foto '+(i+1)+': '+p.cap);
+    b.innerHTML='<img src="'+p.src+'" alt="" loading="lazy">';
+    b.addEventListener('click',function(){show(i);});
+    thumbs.appendChild(b);
+  });
+  function applyTransform(){
+    img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
+    img.classList.toggle('zoomed',scale>1);
+  }
+  function resetZoom(){scale=1;tx=0;ty=0;applyTransform();}
+  function show(i){
+    idx=(i+photos.length)%photos.length;
+    img.src=photos[idx].src;img.alt=photos[idx].cap;
+    cap.textContent=photos[idx].cap;
+    count.textContent=(idx+1)+' / '+photos.length;
+    resetZoom();
+    Array.prototype.forEach.call(thumbs.children,function(t,j){
+      t.classList.toggle('active',j===idx);
+    });
+  }
+  function openLb(i){
+    lastFocus=document.activeElement;
+    lb.classList.add('open');document.body.style.overflow='hidden';
+    show(i);document.getElementById('lbClose').focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');document.body.style.overflow='';resetZoom();
+    if(lastFocus)lastFocus.focus();
+  }
+  document.getElementById('lbClose').addEventListener('click',closeLb);
+  document.getElementById('lbPrev').addEventListener('click',function(){show(idx-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){show(idx+1);});
+  function setZoom(s){
+    scale=Math.min(4,Math.max(1,s));
+    if(scale===1){tx=0;ty=0;}
+    applyTransform();
+  }
+  document.getElementById('lbZoomIn').addEventListener('click',function(){setZoom(scale*1.4);});
+  document.getElementById('lbZoomOut').addEventListener('click',function(){setZoom(scale/1.4);});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')closeLb();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')setZoom(scale*1.4);
+    else if(e.key==='-')setZoom(scale/1.4);
+  });
+  /* toque: pinça para zoom, arrastar para mover, toque duplo alterna */
+  var pointers={},pinchDist=0,dragStart=null,moved=false,lastTap=0;
+  stage.addEventListener('pointerdown',function(e){
+    if(e.target!==img&&e.target!==stage)return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pointers);
+    if(ids.length===2){
+      var a=pointers[ids[0]],b=pointers[ids[1]];
+      pinchDist=Math.hypot(a.x-b.x,a.y-b.y);
+    }
+    dragStart={x:e.clientX-tx,y:e.clientY-ty};moved=false;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pointers);
+    if(ids.length===2){
+      var a=pointers[ids[0]],b=pointers[ids[1]];
+      var d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(pinchDist>0)setZoom(scale*(d/pinchDist));
+      pinchDist=d;moved=true;
+    }else if(ids.length===1&&scale>1&&dragStart){
+      var nx=e.clientX-dragStart.x,ny=e.clientY-dragStart.y;
+      if(Math.abs(nx-tx)+Math.abs(ny-ty)>4)moved=true;
+      tx=nx;ty=ny;applyTransform();
+    }
+  });
+  function endPointer(e){
+    var wasSingle=Object.keys(pointers).length===1;
+    delete pointers[e.pointerId];pinchDist=0;
+    if(wasSingle&&!moved&&(e.target===img)){
+      var now=Date.now();
+      if(now-lastTap<320){setZoom(scale>1?1:2.2);lastTap=0;}
+      else lastTap=now;
+    }
+    if(scale<=1){tx=0;ty=0;applyTransform();}
+  }
+  stage.addEventListener('pointerup',endPointer);
+  stage.addEventListener('pointercancel',endPointer);
+  stage.addEventListener('wheel',function(e){
+    if(!lb.classList.contains('open'))return;
+    e.preventDefault();setZoom(scale*(e.deltaY<0?1.12:0.89));
+  },{passive:false});
+})();
+</script>
+</body>
+</html>
