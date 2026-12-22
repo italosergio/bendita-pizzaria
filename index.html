@@ -161,6 +161,24 @@
   .hours .ph{min-height:280px}
   .hours .ph img{width:100%;height:100%;object-fit:cover}
 
+  /* novo espaço */
+  #espaco{background:radial-gradient(900px 480px at 12% 0%,rgba(245,130,31,.15),transparent 60%),var(--bg)}
+  .space{display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(135deg,#351c0d,#201006);
+    clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)}
+  .space .ph{position:relative;min-height:420px}
+  .space .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .space .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 62%,rgba(32,16,6,.55))}
+  .space .txt{padding:46px 44px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+  .space h2{margin:0}
+  .space p{color:var(--cream2);max-width:480px}
+  .space p strong{color:var(--gold)}
+  .space-facts{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 8px}
+  .space-facts span{display:inline-flex;align-items:center;gap:8px;background:rgba(22,11,6,.72);
+    border:1px solid var(--line);padding:9px 15px;font-weight:800;font-size:.9rem;
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .space-facts svg{width:16px;height:16px;color:var(--gold);flex:none}
+
   /* galeria mosaico fechado */
   #galeria{padding-bottom:0}
   .mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:3px;background:#0d0502}
@@ -262,8 +280,10 @@
     nav.main{display:none}
     .burger{display:flex}
     header .btn-wrap{display:none}
-    .flavors,.steps,.visit-grid,.sister,.hours{grid-template-columns:1fr}
+    .flavors,.steps,.visit-grid,.sister,.hours,.space{grid-template-columns:1fr}
     .sister .ph{min-height:240px}
+    .space .ph{min-height:260px}
+    .space .txt{padding:34px 26px}
     .hours .ph{min-height:220px;order:-1}
     .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
     section{padding:64px 0}
@@ -284,6 +304,7 @@
     <nav class="main" aria-label="Navegação principal">
       <a href="#sabores">Sabores</a>
       <a href="#pedir">Como pedir</a>
+      <a href="#espaco">Novo espaço</a>
       <a href="#galeria">Galeria</a>
       <a href="#visite">Visite</a>
     </nav>
@@ -293,6 +314,7 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
     <a href="#sabores">Sabores da casa</a>
     <a href="#pedir">Como pedir</a>
+    <a href="#espaco">Nosso novo espaço</a>
     <a href="#galeria">Galeria</a>
     <a href="#visite">Visite a Bendita</a>
     <a href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Pedir no WhatsApp →</a>
@@ -410,6 +432,27 @@
     </div>
   </section>
 
+  <!-- NOVO ESPAÇO -->
+  <section id="espaco">
+    <div class="wrap">
+      <div class="space">
+        <div class="ph"><img src="assets/novo-espaco.webp" alt="Pátio ao ar livre à noite, com mesas de madeira, luzinhas e famílias comendo pizza" loading="lazy" /></div>
+        <div class="txt">
+          <p class="kicker">Novidade da casa</p>
+          <h2>Já conhece nosso <em>novo espaço?</em></h2>
+          <p>Desde setembro de 2026, a Bendita ganhou um <strong>pátio ao ar livre</strong>: mesas de madeira, luzinhas e aquele clima de noite em família para comer a pizza com calma — no mesmo endereço, na Rua Joaquim Diniz.</p>
+          <p>E o melhor: o novo espaço é compartilhado com a <strong>Bendita Sorveteria &amp; Açaiteria</strong>. Pizza primeiro, sorvete ou açaí de sobremesa, sem sair do lugar.</p>
+          <div class="space-facts">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v3M5.6 5.6l2.2 2.2M18.4 5.6l-2.2 2.2"/><path d="M4 21h16M6 21v-6a6 6 0 0 1 12 0v6"/></svg>Ao ar livre</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Para toda a família</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Todos os dias · 18h30 às 23h</span>
+          </div>
+          <span class="btn-wrap"><a class="btn btn-gold" href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">Vem conhecer — chama no WhatsApp</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- GALERIA -->
   <section id="galeria">
     <div class="wrap sec-head">
@@ -480,6 +523,7 @@
       <p>Alegria e pizza são as especialidades da casa — todos os dias, das 18h30 às 23h, na Rua Joaquim Diniz, em Barreirinhas/MA.</p>
       <nav class="links" aria-label="Rodapé">
         <a href="#sabores">Sabores</a>
+        <a href="#espaco">Novo espaço</a>
         <a href="#galeria">Galeria</a>
         <a href="https://www.instagram.com/benditapizzaria03" target="_blank" rel="noopener">Instagram</a>
         <a href="https://wa.me/message/XRCJTP3HOMJFI1" target="_blank" rel="noopener">WhatsApp</a>
